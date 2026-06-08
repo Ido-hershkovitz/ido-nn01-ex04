@@ -1,0 +1,22 @@
+# LaTeX build artifacts (intermediate)
+*.aux
+*.log
+*.toc
+*.out
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+src/main.pdf
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# NOTE: src/figures/*.pdf and dist/*.pdf are deliverables and ARE committed.

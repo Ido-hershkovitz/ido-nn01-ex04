@@ -1,0 +1,59 @@
+\chapter{נספחים}
+\label{ch:appendix}
+
+נספח זה מרכז שתי דיאגרמות ארכיטקטורה מרכזיות שהוזכרו לאורך המדריך, ולאחריהן
+מילון מונחים דו-לשוני (עברית\,/\,\en{English}) לעיון מהיר.
+
+\section{נספח א': ארכיטקטורות מרכזיות}
+
+\textbf{אנטומיית הסוכן.} איור~\ref{fig:anatomy} ממחיש את ההקבלה בין רכיבי סוכן
+\en{AI} לרכיבי מחשב: ה-\en{LLM} כ-\en{CPU} (המוח), חלון ההקשר כ-\en{RAM},
+הכלים כ-\en{I/O}, וה-\en{RAG} כדיסק הידע. הסוכן במרכז הוא ה``מנצח'' שמתאם בין
+הרכיבים.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.85\textwidth]{figures/agent_anatomy.pdf}
+\caption{אנטומיה של סוכן \en{AI} -- אנלוגיית המחשב.}
+\label{fig:anatomy}
+\end{figure}
+
+\textbf{אורקסטרציה היררכית.} איור~\ref{fig:orch} מציג מבנה ניהול בשלוש רמות:
+\en{qa-super} (\en{Level 0}, ``מנכ''ל'') מתאם משפחות (\en{Level 1}) שכל אחת
+אחראית על תחום, וכל משפחה מפעילה עובדים (\en{Level 2}) של זיהוי, תיקון ואימות.
+זהו אותו עיקרון שהודגם בפרויקטים -- אורקסטרטור שמנהל סוכני משנה מתמחים.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.95\textwidth]{figures/orchestration_hierarchy.pdf}
+\caption{אורקסטרציה היררכית של בקרת איכות (\en{L0} $\rightarrow$ \en{L1} $\rightarrow$ \en{L2}).}
+\label{fig:orch}
+\end{figure}
+
+\clearpage
+\section{נספח ב': מילון מונחים}
+
+\begin{table}[h]\centering
+\caption{מילון מונחים מרכזיים}
+\begin{tabular}{>{\raggedright}p{4cm} >{\raggedright\arraybackslash}p{8cm}}
+\toprule
+\fancyhdrow \hc{מונח (\en{English})} & \hc{הסבר} \\
+\midrule
+\mixedcell{LLM} & מודל שפה גדול -- ה``מוח'' של הסוכן, מעבד שפה טבעית. \\
+\mixedcell{Token} & יחידת קלט בסיסית; מילה או תת-מילה הממופה למספר. \\
+\mixedcell{Embedding} & ייצוג טקסט כווקטור במרחב סמנטי. \\
+\mixedcell{Vector} & נקודה במרחב רב-ממדי המייצגת משמעות. \\
+\mixedcell{Cosine Distance} & מדד דמיון סמנטי בין שני וקטורים; $0$ = זהה. \\
+\mixedcell{RAG} & אחזור מוגבר-יצירה -- ספריית ידע וקטורית של הסוכן. \\
+\mixedcell{Context Window} & זיכרון העבודה של הסוכן; מהיר ומוגבל. \\
+\mixedcell{Prompt Engineering} & אמנות ניסוח ההנחיות ל-\en{LLM}. \\
+\mixedcell{Skill} & ``תחפושת'' -- מודול שמכוון את הסוכן למשימה. \\
+\mixedcell{Tool} & יכולת חיצונית שהסוכן מפעיל (מייל, יומן, קוד). \\
+\mixedcell{API} & ממשק תכנותי בין תוכנות. \\
+\mixedcell{MCP} & פרוטוקול לחשיפת כלים לסוכני \en{AI}. \\
+\mixedcell{Client-Server} & ארכיטקטורה שבה הלקוח יוזם והשרת מגיב. \\
+\mixedcell{OAuth} & פרוטוקול הרשאה מבוסס מקור-מהימן. \\
+\mixedcell{Orchestrator} & סוכן-על המנהל סוכני משנה. \\
+\mixedcell{Reproducibility} & יכולת לשחזר תוצאה זהה בכל ריצה. \\
+\mixedcell{LaTeX / CLS} & שפת תיעוד ומחלקת מסמך מותאמת. \\
+\bottomrule
+\end{tabular}
+\end{table}

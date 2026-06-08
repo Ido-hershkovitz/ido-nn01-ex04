@@ -1,0 +1,47 @@
+%% main.tex — "A Practitioner's Handbook to AI Agents"
+%% Assignment ex04, group ido-nn01. Compile with LuaLaTeX (run twice):
+%%     lualatex main.tex && lualatex main.tex
+\documentclass[11pt]{hebrew-academic}
+
+\settitleinfo
+  {מדריך מעשי לסוכני בינה מלאכותית}
+  {\en{A Practitioner's Handbook to AI Agents} \\[4pt] וקטורים, \en{RAG}, \en{MCP}, \en{Skills} ואורקסטרציה}
+  {עידו הרשקוביץ \, \en{(Ido Hershkovitz)}}
+  {אוניברסיטת בר-אילן \,|\, קורס סוכני בינה מלאכותית \,|\, \en{June 2026}}
+
+\begin{document}
+\makecoverpage
+
+\tableofcontents
+\clearpage
+
+\include{chapters/01-intro}
+\include{chapters/02-vectors-tokens}
+\include{chapters/03-rag-memory}
+\include{chapters/04-prompt-engineering}
+\include{chapters/05-skills}
+\include{chapters/06-api-mcp}
+\include{chapters/07-security-oauth}
+\include{chapters/08-orchestration}
+\include{chapters/09-broken-telephone}
+\include{chapters/10-inbox-scheduler}
+\include{chapters/11-latex-cls-qa}
+\include{chapters/12-summary}
+
+\appendix
+\include{chapters/13-appendix}
+
+%% --- Bibliography (IEEE numeric style) ---
+\chapter*{ביבליוגרפיה}
+\addcontentsline{toc}{chapter}{ביבליוגרפיה}
+\markboth{ביבליוגרפיה}{ביבליוגרפיה}
+\begin{ieeebib}
+\bibitem{lamport} L.~Lamport, \emph{LaTeX: A Document Preparation System}, 2nd ed. Addison-Wesley, 1994.
+\bibitem{vaswani} A.~Vaswani \emph{et al.}, ``Attention is all you need,'' in \emph{Advances in NIPS}, 2017, pp.~5998--6008.
+\bibitem{lewis} P.~Lewis \emph{et al.}, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{Advances in NIPS}, vol.~33, 2020, pp.~9459--9474.
+\bibitem{mcp} Anthropic, ``Introducing the Model Context Protocol,'' Nov.~2024. [Online]. Available: https://www.anthropic.com/news/model-context-protocol
+\bibitem{skills} Anthropic, ``Claude agent skills architecture,'' 2024. [Online]. Available: https://docs.claude.com/
+\bibitem{hou} X.~Hou, Y.~Zhao, S.~Wang, and H.~Wang, ``Model Context Protocol (MCP): Landscape, security threats, and future research directions,'' \emph{arXiv:2503.23278}, 2025.
+\end{ieeebib}
+
+\end{document}

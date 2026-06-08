@@ -1,0 +1,73 @@
+\chapter{פרויקט א': ``טלפון שבור'' -- שרשרת תרגום רב-סוכנית}
+\label{ch:broken}
+
+הפרויקט הראשון שנבנה בקורס ממחיש \textbf{ריבוי סוכנים} ומדידת איכות אובייקטיבית.
+הרעיון: משפט עובר תרגום דרך שלוש שפות וחזרה, ואנו מודדים כמה משמעות אבדה בדרך --
+ממש כמו משחק ``טלפון שבור''.
+
+\section{הארכיטקטורה}
+שלושה סוכני תרגום בשרשרת, ועוד כלי מדידה:
+\begin{itemize}
+  \item \textbf{סוכן 1:} אנגלית $\rightarrow$ צרפתית
+  \item \textbf{סוכן 2:} צרפתית $\rightarrow$ עברית
+  \item \textbf{סוכן 3:} עברית $\rightarrow$ חזרה לאנגלית
+  \item \textbf{\en{Tool 4}:} מודד \textbf{מרחק וקטורי} בין המשפט המקורי לסופי
+\end{itemize}
+
+שלושת התרגומים מומשו כ-\en{Skills} (``תחפושות'') והכלי הרביעי הוא תוכנית
+\en{Python} דטרמיניסטית המשתמשת ב-\en{embeddings} רב-לשוניים. המצב האידיאלי הוא
+מרחק $0$ -- המשפט חזר זהה.
+
+\begin{keybox}{מדוע מודל \en{embeddings} רב-לשוני?}
+מודל רב-לשוני ממפה משפטים שקולים בעברית, צרפתית ואנגלית ל\emph{אותו} מרחב
+וקטורי. כך אפשר למדוד לא רק את המרחק הסופי, אלא גם כמה ``נדד'' המשפט בכל שלב.
+\end{keybox}
+
+\section{הכלי הדטרמיניסטי}
+ליבת המדידה (\en{cosine distance}) ממומשת כך:
+
+\begin{pythonbox}[measure\_distance.py -- core]
+def cosine_distance(u, v):
+    denom = float(np.linalg.norm(u) * np.linalg.norm(v))
+    return 1.0 - float(np.dot(u, v) / denom) if denom else 0.0
+
+def measure(original, final, model):
+    vecs = embed([original, final], model)   # multilingual embeddings
+    d = cosine_distance(vecs[0], vecs[1])
+    return {"cosine_distance": round(d, 6), "quality": quality_label(d)}
+\end{pythonbox}
+
+\section{תוצאות אמת}
+שישה משפטים נשלחו דרך השרשרת המלאה. איור~\ref{fig:bt} מציג את המרחק לסבב מלא.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.92\textwidth]{figures/broken_telephone.pdf}
+\caption{מרחק קוסינוס לסבב מלא \en{EN}$\rightarrow$\en{FR}$\rightarrow$\en{HE}$\rightarrow$\en{EN}. נמוך = שמירה טובה על המשמעות.}
+\label{fig:bt}
+\end{figure}
+
+\begin{table}[h]\centering
+\caption{תוצאות נבחרות מהריצה}
+\begin{tabular}{>{\raggedright}p{5.5cm} c >{\raggedright\arraybackslash}p{3cm}}
+\toprule
+\fancyhdrow \hc{משפט} & \hc{מרחק} & \hc{איכות} \\
+\midrule
+\mixedcell{"One for all and all for one"} & 0.000 & מצוין \\
+\mixedcell{"The meeting is scheduled\ldots"} & 0.011 & מצוין \\
+\mixedcell{"The early bird catches the worm"} & 0.818 & גבוה (נדידה) \\
+\mixedcell{"Break a leg"} & 0.810 & גבוה (נדידה) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{מה הנתונים מלמדים}
+משפטים \textbf{קומפוזיציוניים} (שמשמעותם נבנית מחלקיהם) שורדים כמעט מושלם
+(מרחק $\approx 0$). לעומתם, \textbf{ניבים} כמו \en{``early bird''} או
+\en{``break a leg''} -- שאין להם תרגום מילה-במילה -- נדדים מאוד (מרחק
+$\approx 0.81$), כי כל מתרגם נאמן בוחר בניב המקביל בשפת היעד. זהו בדיוק אפקט
+``הטלפון השבור'', נמדד כמותית.
+
+\begin{notebox}{החוליה השברירית}
+החוליה האמצעית (צרפתית$\rightarrow$עברית) היא הרגישה ביותר -- היא מתרגמת משפט
+\emph{שכבר תורגם}. ככל שמוסיפים סבבים, ה``נדידה'' מצטברת.
+\end{notebox}
